@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Song Cards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      gap: 24px;
+      padding: 24px;
+      background: #f5f5f5;
+    }
+    .card {
+      width: 260px;
+      border: 2px solid #CDDC39;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .card-title {
+      background: #CDDC39;
+      padding: 10px 16px;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+    .card-body {
+      padding: 12px 16px;
+    }
+    .list-label {
+      color: red;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .card-body ul {
+      list-style: disc;
+      padding-left: 20px;
+      margin: 0 0 12px 0;
+    }
+    .card-body ul li {
+      margin-bottom: 4px;
+    }
+    .btn {
+      border: 2px solid #000;
+      background: #CDDC39;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn:hover {
+      background: #c5d32a;
+    }
+    .card-footer {
+      background: #FFD700;
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Card 1 -->
+  <div class="card">
+    <div class="card-title">Classic nostalgic songs</div>
+    <div class="card-body">
+      <div class="list-label">LIST</div>
+      <ul id="list1">
+        <li>Song A</li>
+        <li>Song B</li>
+        <li>Song C</li>
+      </ul>
+      <button class="btn" onclick="toggleList('list1', originalList1, altList1)">Change text content</button>
+    </div>
+    <div class="card-footer">©Copyright 2025 幼獅動畫演行中心</div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="card">
+    <div class="card-title">My playlist</div>
+    <div class="card-body">
+      <div class="list-label">LIST</div>
+      <ul id="list2">
+        <li>See You Again</li>
+        <li>Because of you</li>
+        <li>Yesterday once more</li>
+      </ul>
+      <button class="btn" onclick="toggleList('list2', originalList2, altList2)">Change text content</button>
+    </div>
+    <div class="card-footer">©Copyright 2025 幼獅動畫演行中心</div>
+  </div>
+
+  <script>
+    const originalList1 = ['Song A', 'Song B', 'Song C'];
+    const altList1      = ['New Song 1', 'New Song 2', 'New Song 3'];
+
+    const originalList2 = ['See You Again', 'Because of you', 'Yesterday once more'];
+    const altList2      = ['Shape of You', 'Blinding Lights', 'Believer'];
+
+    const state = {};
+
+    function toggleList(id, original, alternate) {
+      const ul = document.getElementById(id);
+      state[id] = !state[id];
+      const items = state[id] ? alternate : original;
+      ul.innerHTML = items.map(item => `<li>${item}</li>`).join('');
+    }
+  </script>
+</body>
+</html>
